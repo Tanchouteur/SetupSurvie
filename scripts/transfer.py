@@ -191,7 +191,7 @@ def database_check(path):
 def prerequisites(config):
     """Inventory presence, never imply installers cover Windows/WSL/drivers."""
     return {'python':sys.version.split()[0], 'docker_cli':bool(shutil.which('docker')),
-            'ollama_native':bool(setup.Installation.ollama_binary()) if config['target']=='windows' else None,
+            'ollama_native':bool(setup.Installation.ollama_binary(config.get('data_dir'))) if config['target']=='windows' else None,
             'system_bundle_complete':False,
             'other_windows':['Windows x64 opérationnel', 'Python 3.11+ avec Tk',
                              'Docker Desktop/WSL2 opérationnel', 'Ollama natif si IA souhaitée',

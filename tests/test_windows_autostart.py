@@ -16,6 +16,7 @@ class AutoStartTests(unittest.TestCase):
     def test_launcher_captures_portable_tools_and_preserves_private_settings(self):
         docker=Path(self.c['data_dir'])/'tools/DockerDesktop/resources/bin/docker.exe';docker.parent.mkdir(parents=True);docker.write_bytes(b'fixture')
         desktop=docker.parent.parent.parent/'Docker Desktop.exe';desktop.write_bytes(b'fixture')
+        for name in ('com.docker.backend.exe','componentsVersion.json'):(docker.parent.parent/name).write_bytes(b'fixture')
         ollama=Path(self.c['data_dir'])/'tools/Ollama/ollama.exe';ollama.parent.mkdir(parents=True);ollama.write_bytes(b'fixture')
         original=self.app.settings_path.read_bytes()
         launcher=windows_autostart.prepare(self.app,self.c,python=sys.executable,find=lambda name:None)
@@ -25,6 +26,26 @@ class AutoStartTests(unittest.TestCase):
         after=self.app.load();self.assertEqual(after,json.loads(original))
         self.assertFalse((self.app.work/'inference-paused.json').exists())
         self.assertTrue((launcher.parent/'register-startup-windows.ps1').is_file())
+    def test_moved_installation_prefers_its_own_tools_over_old_disk_remnants(self):
+        # A folder moved while Docker and Ollama ran keeps only their locked files.
+        remnant=self.root/'old/tools';(remnant/'DockerDesktop/resources/bin').mkdir(parents=True);(remnant/'Ollama').mkdir(parents=True)
+        for name in ('DockerDesktop/Docker Desktop.exe','DockerDesktop/resources/com.docker.backend.exe','DockerDesktop/resources/bin/docker.exe','Ollama/ollama.exe'):
+            (remnant/name).write_bytes(b'locked remnant')
+        data=Path(self.c['data_dir'])/'tools'
+        for name in ('DockerDesktop/Docker Desktop.exe','DockerDesktop/resources/com.docker.backend.exe','DockerDesktop/resources/componentsVersion.json','DockerDesktop/resources/bin/docker.exe','Ollama/ollama.exe'):
+            (data/name).parent.mkdir(parents=True,exist_ok=True);(data/name).write_bytes(b'fixture')
+        found={'docker':str(remnant/'DockerDesktop/resources/bin/docker.exe'),'ollama':str(remnant/'Ollama/ollama.exe')}
+        launcher=windows_autostart.prepare(self.app,self.c,python=sys.executable,find=found.get)
+        runtime=json.loads((launcher.parent/'startup-settings.json').read_text())
+        self.assertEqual(runtime['desktop'],str(data/'DockerDesktop/Docker Desktop.exe'))
+        self.assertEqual(runtime['ollama'],str(data/'Ollama/ollama.exe'))
+        paths=runtime['paths']
+        self.assertLess(paths.index(str(data/'Ollama')),paths.index(str(remnant/'Ollama')))
+        self.assertLess(paths.index(str(data/'DockerDesktop/resources/bin')),paths.index(str(remnant/'DockerDesktop/resources/bin')))
+        self.assertFalse(windows_autostart.docker_desktop_complete(remnant/'DockerDesktop/Docker Desktop.exe'))
+        with patch.object(setup.shutil,'which',return_value=found['ollama']):
+            self.assertEqual(setup.Installation.ollama_binary(self.c['data_dir']),str(data/'Ollama/ollama.exe'))
+            self.assertEqual(setup.Installation.ollama_binary(),found['ollama'])
     def test_repeated_prepare_is_stable_and_unknown_owner_refused(self):
         launcher=windows_autostart.prepare(self.app,self.c)
         record=launcher.parent/'startup-settings.json';before=record.read_bytes()

@@ -156,6 +156,13 @@ function Assert($Condition, $Message) { if (-not $Condition) { throw $Message } 
     $desktop = Join-Path $portable 'Docker Desktop.exe'
     Set-Content -LiteralPath $cli -Value 'fixture'
     Set-Content -LiteralPath $desktop -Value 'fixture'
+    foreach ($name in @('com.docker.backend.exe','componentsVersion.json')) { Set-Content -LiteralPath (Join-Path $portable ('resources\'+$name)) -Value 'fixture' }
+    # A registered folder moved while Docker ran keeps only its locked files: skip it.
+    $remnant = Join-Path $portable 'old'
+    $null = New-Item -ItemType Directory -Path (Join-Path $remnant 'resources') -Force
+    Set-Content -LiteralPath (Join-Path $remnant 'Docker Desktop.exe') -Value 'locked remnant'
+    Set-Content -LiteralPath (Join-Path $remnant 'resources\com.docker.backend.exe') -Value 'locked remnant'
+    function Get-SurvieDockerInstallLocations { return $remnant }
     function Get-Command { param($Name, $ErrorAction) if ($Name -eq 'docker') { return @{ Source = $cli } }; return $null }
     function Get-Process { param($Name, $ErrorAction) return @() }
     $savedPath = $env:PATH
@@ -164,7 +171,8 @@ function Assert($Condition, $Message) { if (-not $Condition) { throw $Message } 
     try {
         $env:ProgramFiles = $portable
         $env:LOCALAPPDATA = $portable
-        Assert ((Find-SurvieDockerDesktop) -eq $desktop) 'Docker Desktop must be found next to a portable CLI'
+        Assert ((Find-SurvieDockerDesktop) -eq $desktop) 'Docker Desktop must be found next to a portable CLI, not in an incomplete registered folder'
+        Assert (-not (Test-SurvieDockerDesktopComplete (Join-Path $remnant 'Docker Desktop.exe'))) 'A moved remnant is incomplete'
         $env:PATH = $portable + ';' + $env:PATH
         Update-SurviePath
         Assert (($env:PATH -split ';') -contains $portable) 'Refreshing PATH must preserve caller portable tools'
@@ -186,6 +194,7 @@ function Assert($Condition, $Message) { if (-not $Condition) { throw $Message } 
         Set-Content -LiteralPath $script:desktopFixture -Value 'fixture only'
         $script:launches=0; $script:checks=0; $script:registered=$false
         function Find-SurvieDockerDesktop { return $script:desktopFixture }
+        function Repair-SurvieDockerRegistration { param($Directory) return $false }
         function Get-SurvieDockerInstallLocations { if ($script:registered) { return (Split-Path $script:desktopFixture) }; return @() }
         function Get-SurvieDockerType { $script:checks++; if ($script:checks -gt 1) { return 'linux' }; return $null }
         function Get-Process { param($Name,$ErrorAction) return @() }
@@ -207,6 +216,38 @@ function Assert($Condition, $Message) { if (-not $Condition) { throw $Message } 
     } finally {
         if ((Split-Path $fixture) -ne $env:TEMP) { throw 'Unexpected Docker fixture path' }
         Remove-Item -LiteralPath $fixture -Recurse -Force
+    }
+}
+# Moved per-user Docker Desktop: its HKCU entry is repointed, never a machine install.
+& {
+    . (Join-Path $root 'scripts\windows-common.ps1')
+    $fixture=Join-Path $env:TEMP ('survie-docker-moved-'+[guid]::NewGuid())
+    try {
+        $old=Join-Path $fixture 'old'; $new=Join-Path $fixture 'new'
+        foreach ($folder in @($old,$new)) { New-Item -ItemType Directory -Path (Join-Path $folder 'resources\bin') -Force | Out-Null; Set-Content -LiteralPath (Join-Path $folder 'Docker Desktop.exe') -Value 'fixture' }
+        foreach ($name in @('resources\com.docker.backend.exe','resources\componentsVersion.json','resources\bin\docker.exe')) { Set-Content -LiteralPath (Join-Path $new $name) -Value 'fixture' }
+        $userKey='HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Docker Desktop'
+        $linkKey='HKCU:\Software\Classes\docker-desktop\shell\open\command'
+        $script:registry=@{}
+        $script:registry[$userKey]=[pscustomobject]@{InstallLocation=$old;DisplayIcon=(Join-Path $old 'Docker Desktop Installer.exe');UninstallString=('"'+$old+'\Docker Desktop Installer.exe" uninstall --installation-dir="'+$old+'"')}
+        $script:registry[$linkKey]=[pscustomobject]@{'(default)'=('"'+$old+'\resources\Docker Desktop.exe" "%1"')}
+        $script:machine=$false
+        function Test-Path { param([string]$LiteralPath,$PathType) if ($LiteralPath -like 'HKLM:*') { return $script:machine }; if ($PathType) { return Microsoft.PowerShell.Management\Test-Path -LiteralPath $LiteralPath -PathType $PathType }; return Microsoft.PowerShell.Management\Test-Path -LiteralPath $LiteralPath }
+        function Get-ItemProperty { param([string]$LiteralPath,$ErrorAction) return $script:registry[$LiteralPath] }
+        function Set-ItemProperty { param([string]$LiteralPath,[string]$Name,$Value) $script:registry[$LiteralPath].$Name=$Value }
+        $script:machine=$true
+        Assert (-not (Repair-SurvieDockerRegistration $new)) 'A machine-wide Docker registration must never be changed'
+        Assert ($script:registry[$userKey].InstallLocation -eq $old) 'Refused repair leaves the entry intact'
+        $script:machine=$false
+        Assert (-not (Repair-SurvieDockerRegistration $old)) 'Never register an incomplete folder'
+        Assert (Repair-SurvieDockerRegistration $new) 'A moved per-user Docker is repointed to its complete copy'
+        $entry=$script:registry[$userKey]
+        Assert ($entry.InstallLocation -eq $new -and $entry.UninstallString -notlike ('*'+$old+'\*') -and $entry.DisplayIcon -like ($new+'\*')) 'All entry paths follow the move'
+        Assert ($script:registry[$linkKey].'(default)' -like ('"'+$new+'\*')) 'The docker-desktop link follows the move'
+        Assert (-not (Repair-SurvieDockerRegistration $new)) 'A working registration is left alone'
+    } finally {
+        if ((Split-Path $fixture) -ne $env:TEMP) { throw 'Unexpected Docker fixture path' }
+        Microsoft.PowerShell.Management\Remove-Item -LiteralPath $fixture -Recurse -Force -ErrorAction SilentlyContinue
     }
 }
 function Initialize-SurvieTools { }
