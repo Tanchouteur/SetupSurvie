@@ -10,6 +10,15 @@ from delivery_paths import destination
 from pilot import durable
 
 
+DOCKER_DESKTOP_FILES=('resources/com.docker.backend.exe','resources/componentsVersion.json','resources/bin/docker.exe')
+
+
+def docker_desktop_complete(desktop):
+    """Same rule as Test-SurvieDockerDesktopComplete: a moved folder keeps only its locked files."""
+    desktop=Path(desktop)
+    return desktop.is_file() and all((desktop.parent/relative).is_file() for relative in DOCKER_DESKTOP_FILES)
+
+
 def prepare(app,config,*,python=None,find=shutil.which,preserve_preferences=False):
     if config['target']!='windows' or not config.get('app_dir'):return None
     application=setup.safe_path(config['app_dir']);base=application.parent
@@ -23,21 +32,24 @@ def prepare(app,config,*,python=None,find=shutil.which,preserve_preferences=Fals
     executable=Path(python or sys.executable).resolve()
     paths=[str(executable.parent)]
     if (executable.parent/'Scripts').is_dir():paths.append(str(executable.parent/'Scripts'))
-    for command in ('docker','ollama'):
-        value=find(command)
-        if value:paths.append(str(Path(value).resolve().parent))
+    # The installation's own tools first: after a move, PATH may still name the old
+    # disk, where only the files locked during the copy remain.
     data=setup.safe_path(config['data_dir'])
     for relative,command in (('tools/Ollama','ollama.exe'),('tools/DockerDesktop/resources/bin','docker.exe')):
         folder=data/relative
         if (folder/command).is_file():paths.append(str(folder.resolve()))
-    # Persist the discovered Docker Desktop location, including portable D: installs.
-    docker=find('docker');desktop=None
-    if not docker and (data/'tools/DockerDesktop/resources/bin/docker.exe').is_file():docker=str(data/'tools/DockerDesktop/resources/bin/docker.exe')
-    if docker:
+    for command in ('docker','ollama'):
+        value=find(command)
+        if value:paths.append(str(Path(value).resolve().parent))
+    # Persist a complete Docker Desktop location, including portable D: installs.
+    desktop=None
+    for docker in (data/'tools/DockerDesktop/resources/bin/docker.exe',find('docker')):
+        if not docker:continue
         candidate=Path(docker).resolve().parent.parent.parent/'Docker Desktop.exe'
-        if candidate.is_file():desktop=str(candidate)
+        if docker_desktop_complete(candidate):desktop=str(candidate);break
+    own_ollama=data/'tools/Ollama/ollama.exe'
     state={'schema':1,'kind':'SetupSurvie managed Windows startup','work_dir':str(app.work.resolve()),
-           'python':str(executable),'ollama':find('ollama') or (str(data/'tools/Ollama/ollama.exe') if (data/'tools/Ollama/ollama.exe').is_file() else None),'paths':list(dict.fromkeys(paths)),'desktop':desktop,
+           'python':str(executable),'ollama':str(own_ollama) if own_ollama.is_file() else find('ollama'),'paths':list(dict.fromkeys(paths)),'desktop':desktop,
            'task_name':'SetupSurvie-Demarrage-'+hashlib.sha256(str(app.work.resolve()).casefold().encode()).hexdigest()[:8],
            'inference_default_migrated':True}
     setup.write_json(previous,state,private=True)

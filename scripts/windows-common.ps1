@@ -98,6 +98,50 @@ function Get-SurvieDockerInstallLocations {
     }
 }
 
+function Test-SurvieDockerDesktopComplete([string]$Desktop) {
+    # A folder moved while Docker ran keeps only its locked files (Docker Desktop.exe,
+    # com.docker.backend.exe...). Its backend then exits at once: componentsVersion.json
+    # is missing. Never launch or register such a remnant.
+    if (-not $Desktop -or -not (Test-Path -LiteralPath $Desktop -PathType Leaf)) { return $false }
+    $directory = Split-Path $Desktop
+    foreach ($relative in @('resources\com.docker.backend.exe','resources\componentsVersion.json','resources\bin\docker.exe')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $directory $relative) -PathType Leaf)) { return $false }
+    }
+    return $true
+}
+
+function Repair-SurvieDockerRegistration([string]$Directory) {
+    # Docker Desktop installed for this user only (HKCU) and then moved with SetupSurvie:
+    # point its own registration to the complete copy. No administrator right, no installer.
+    # A machine-wide installation (HKLM) or another working copy is never touched.
+    $uninstall = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Docker Desktop'
+    foreach ($key in @($uninstall,'SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Docker Desktop','SOFTWARE\Docker Inc.\Docker Desktop')) {
+        if (Test-Path -LiteralPath ('HKLM:\'+$key)) { return $false }
+    }
+    $user = 'HKCU:\' + $uninstall
+    $entry = Get-ItemProperty -LiteralPath $user -ErrorAction SilentlyContinue
+    if (-not $entry -or -not $entry.PSObject.Properties['InstallLocation']) { return $false }
+    $old = ([string]$entry.InstallLocation).TrimEnd('\')
+    if (-not $old) { return $false }
+    if (Test-SurvieDockerDesktopComplete (Join-Path $old 'Docker Desktop.exe')) { return $false }
+    $new = [IO.Path]::GetFullPath($Directory).TrimEnd('\')
+    if (-not (Test-SurvieDockerDesktopComplete (Join-Path $new 'Docker Desktop.exe'))) { return $false }
+    foreach ($name in @('InstallLocation','DisplayIcon','UninstallString')) {
+        $property = $entry.PSObject.Properties[$name]
+        if (-not $property -or -not $property.Value) { continue }
+        $value = ([string]$property.Value).Replace($old, $new)
+        if ($name -eq 'InstallLocation') { $value = $new }
+        Set-ItemProperty -LiteralPath $user -Name $name -Value $value
+    }
+    $command = 'HKCU:\Software\Classes\docker-desktop\shell\open\command'
+    $current = (Get-ItemProperty -LiteralPath $command -ErrorAction SilentlyContinue)
+    if ($current -and $current.PSObject.Properties['(default)'] -and ([string]$current.'(default)').StartsWith('"'+$old+'\',[StringComparison]::OrdinalIgnoreCase)) {
+        Set-ItemProperty -LiteralPath $command -Name '(default)' -Value ([string]$current.'(default)').Replace($old, $new)
+    }
+    Write-Host ('Docker Desktop a ete deplace : son enregistrement Windows pointe maintenant vers ' + $new + '.')
+    return $true
+}
+
 function Find-SurvieDockerDesktop {
     $candidates = @((Get-SurvieDockerInstallLocations | ForEach-Object { Join-Path $_ 'Docker Desktop.exe' })) + @(
         (Join-Path $env:ProgramFiles 'Docker\Docker\Docker Desktop.exe'),
@@ -112,7 +156,7 @@ function Find-SurvieDockerDesktop {
     foreach ($process in @(Get-Process -Name 'Docker Desktop' -ErrorAction SilentlyContinue)) {
         try { if ($process.Path) { $candidates += $process.Path } } catch { }
     }
-    foreach ($path in $candidates) { if (Test-Path -LiteralPath $path -PathType Leaf) { return $path } }
+    foreach ($path in $candidates) { if (Test-SurvieDockerDesktopComplete $path) { return $path } }
     return $null
 }
 
@@ -154,6 +198,9 @@ function Start-SurvieDocker {
     if (-not $desktop) { throw 'Docker Desktop manque. Relancez 1-Preparer-le-PC.cmd.' }
     $directory=[IO.Path]::GetFullPath((Split-Path $desktop)).TrimEnd('\')
     $registered=@(Get-SurvieDockerInstallLocations | Where-Object { [IO.Path]::GetFullPath($_).TrimEnd('\') -ieq $directory })
+    if (-not $registered.Count -and (Repair-SurvieDockerRegistration $directory)) {
+        $registered=@(Get-SurvieDockerInstallLocations | Where-Object { [IO.Path]::GetFullPath($_).TrimEnd('\') -ieq $directory })
+    }
     if (-not $registered.Count) { throw 'Docker Desktop est present mais son installation Windows est absente ou incoherente. Reparez Docker avec son installateur officiel ; aucun lancement automatique effectue.' }
     $running=@(Get-Process -Name 'Docker Desktop','com.docker.backend' -ErrorAction SilentlyContinue | Where-Object { try { $_.Path -and [IO.Path]::GetFullPath($_.Path).StartsWith($directory+'\',[StringComparison]::OrdinalIgnoreCase) } catch { $false } })
     if (-not $running.Count) {
@@ -170,11 +217,17 @@ function Start-SurvieDocker {
         Start-Process -FilePath $desktop -WindowStyle Hidden | Out-Null
     }
     Write-Host 'Docker Desktop démarre. Validez son accueil et sa licence si nécessaire.'
+    $gone = 0
     for ($attempt = 0; $attempt -lt 90; $attempt++) {
         Start-Sleep -Seconds 2
         $kind = Get-SurvieDockerType
         if ($kind -eq 'linux') { return }
         if ($kind) { throw 'Choisissez les conteneurs Linux dans Docker Desktop.' }
+        # Report a crashed Desktop at once instead of waiting three minutes.
+        $alive=@(Get-Process -Name 'Docker Desktop','com.docker.backend' -ErrorAction SilentlyContinue | Where-Object { try { $_.Path -and [IO.Path]::GetFullPath($_.Path).StartsWith($directory+'\',[StringComparison]::OrdinalIgnoreCase) } catch { $false } })
+        if ($alive.Count) { $gone = 0 } elseif (++$gone -ge 10) {
+            throw ('Docker Desktop s''est ferme pendant son demarrage. Consultez ' + (Join-Path $env:LOCALAPPDATA 'Docker\log\host\com.docker.backend.exe.log') + '.')
+        }
     }
     throw 'Docker ne répond pas encore. Terminez sa configuration puis relancez ce lanceur.'
 }

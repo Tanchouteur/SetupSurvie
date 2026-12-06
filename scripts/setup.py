@@ -359,12 +359,18 @@ class Installation:
         if c["target"] == "linux" and not c["cpu"]:
             run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture=False, timeout=30)
             print("Le démarrage d’Ollama vérifiera aussi l’accès GPU depuis Docker (NVIDIA Container Toolkit requis).")
-        if c["target"] == "windows" and not self.ollama_binary():
+        if c["target"] == "windows" and not self.ollama_binary(c.get("data_dir")):
             raise SetupError("Installez Ollama pour Windows puis rouvrez PowerShell.")
         print("Les ports Web attendus sont 3000, 8080 et 8081 ; Ollama utilise un port distinct, 11435.")
 
     @staticmethod
-    def ollama_binary():
+    def ollama_binary(data_dir=None):
+        # The installation's own copy first: after a move, PATH can still name the
+        # old disk, where only the files locked during the copy remain (no GPU libraries).
+        if data_dir:
+            own = Path(data_dir) / "tools/Ollama/ollama.exe"
+            if own.is_file():
+                return str(own)
         binary = shutil.which("ollama")
         if binary:
             return binary
@@ -397,7 +403,7 @@ class Installation:
             if not marker.exists() or not self.native_owned(json.loads(marker.read_text(encoding='utf-8'))):
                 raise SetupError("Le port 11435 appartient déjà à un serveur non géré par cette installation.")
             return
-        binary = self.ollama_binary()
+        binary = self.ollama_binary(c.get("data_dir"))
         if not binary:
             raise SetupError("Ollama Windows introuvable.")
         env = os.environ.copy()
