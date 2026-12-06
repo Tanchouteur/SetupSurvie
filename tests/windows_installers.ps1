@@ -223,8 +223,10 @@ function Assert($Condition, $Message) { if (-not $Condition) { throw $Message } 
     . (Join-Path $root 'scripts\windows-common.ps1')
     $fixture=Join-Path $env:TEMP ('survie-docker-moved-'+[guid]::NewGuid())
     try {
-        $old=Join-Path $fixture 'old'; $new=Join-Path $fixture 'new'
-        foreach ($folder in @($old,$new)) { New-Item -ItemType Directory -Path (Join-Path $folder 'resources\bin') -Force | Out-Null; Set-Content -LiteralPath (Join-Path $folder 'Docker Desktop.exe') -Value 'fixture' }
+        foreach ($folder in @('old','new')) { $null=New-Item -ItemType Directory -Path (Join-Path $fixture ($folder+'\resources\bin')) -Force }
+        # Same normalization as the repair, which expands short 8.3 names such as RUNNER~1.
+        $old=[IO.Path]::GetFullPath((Join-Path $fixture 'old')); $new=[IO.Path]::GetFullPath((Join-Path $fixture 'new'))
+        foreach ($folder in @($old,$new)) { Set-Content -LiteralPath (Join-Path $folder 'Docker Desktop.exe') -Value 'fixture' }
         foreach ($name in @('resources\com.docker.backend.exe','resources\componentsVersion.json','resources\bin\docker.exe')) { Set-Content -LiteralPath (Join-Path $new $name) -Value 'fixture' }
         $userKey='HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Docker Desktop'
         $linkKey='HKCU:\Software\Classes\docker-desktop\shell\open\command'
