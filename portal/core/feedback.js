@@ -31,7 +31,7 @@
           Object.assign(document.createElement("span"), { className: "service-status-label" }));
       }
       footer.querySelector(".service-status-label").textContent =
-        state.online ? "Appareil connecté" : "Appareil injoignable";
+        state.online ? "Appareil connecté" : state.planned ? "Redémarrage des services" : "Appareil injoignable";
     }
     if (!root) return;
     const title = root.querySelector("[data-connection-title]");
@@ -42,12 +42,21 @@
     if (!state.online) {
       clearTimeout(restoredTimer);
       root.hidden = false;
-      root.dataset.state = "offline";
+      root.dataset.state = state.planned ? "restarting" : "offline";
+      root.setAttribute("role", state.planned ? "status" : "alert");
       document.documentElement.classList.add("survie-offline");
-      title.textContent = "Connexion à l’appareil perdue";
-      text.textContent = net.OFFLINE + " Ce qui est déjà affiché reste lisible.";
+      if (state.planned) {
+        /* Redémarrage annoncé par le PC : pas une panne, rien à vérifier. */
+        title.textContent = "Redémarrage des services en cours";
+        text.textContent = (state.planned.message ? state.planned.message + " " : "") +
+          "Le site revient seul d’ici une minute environ ; ce qui est déjà affiché reste lisible.";
+        root.querySelector("[data-connection-help]")?.setAttribute("hidden", "");
+      } else {
+        title.textContent = "Connexion à l’appareil perdue";
+        text.textContent = net.OFFLINE + " Ce qui est déjà affiché reste lisible.";
+        root.querySelector("[data-connection-help]")?.removeAttribute("hidden");
+      }
       retry.hidden = false;
-      root.querySelector("[data-connection-help]")?.removeAttribute("hidden");
       retry.disabled = !!state.checking;
       const tick = () => {
         const current = net.state();
@@ -60,10 +69,13 @@
       return;
     }
     document.documentElement.classList.remove("survie-offline");
-    if (root.hidden || root.dataset.state !== "offline") return;
+    if (root.hidden || !["offline", "restarting"].includes(root.dataset.state)) return;
+    const restarted = root.dataset.state === "restarting";
     root.dataset.state = "restored";
-    title.textContent = "Connexion rétablie";
-    text.textContent = "L’appareil répond de nouveau. Vous pouvez reprendre où vous en étiez.";
+    root.setAttribute("role", "status");
+    title.textContent = restarted ? "Services redémarrés" : "Connexion rétablie";
+    text.textContent = restarted ? "SetupSurvie fonctionne de nouveau. Vous pouvez reprendre où vous en étiez."
+      : "L’appareil répond de nouveau. Vous pouvez reprendre où vous en étiez.";
     timerText.textContent = "";
     retry.hidden = true;
     root.querySelector("[data-connection-help]")?.setAttribute("hidden", "");

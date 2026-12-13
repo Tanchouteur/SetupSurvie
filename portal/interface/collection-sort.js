@@ -87,6 +87,8 @@
       <p id="organizer-confirm-text"></p>
       <p class="organizer-warning">Les fichiers seront effacés définitivement et ces collections ne seront plus téléchargées.
         Pour les garder sans qu’elles encombrent la recherche, choisissez plutôt « Autre ».</p>
+      <p class="small muted" id="organizer-restart-note">À la fin, SetupSurvie redémarre ses services : le site
+        sera indisponible environ une minute, sur cet appareil comme sur les autres. Un bandeau l’indiquera ; rien à faire.</p>
       <details><summary id="organizer-confirm-files"></summary><ul id="organizer-file-list"></ul></details>
       <div class="organizer-actions">
         <button type="button" class="secondary" id="organizer-back">Annuler</button>
@@ -527,8 +529,12 @@
       }
     }catch(error){
       if(!checking){
-        deletionStatus('Le suivi est momentanément indisponible. Vérification du résultat…');
-        if(attempt<25){poll=setTimeout(()=>follow(attempt+1),2400);return;}
+        /* Le PC redémarre ses services à la fin d'une suppression (environ une
+         * minute) : on patiente jusqu'à quatre minutes avant de renoncer. */
+        deletionStatus(window.SurvieNet?.state().planned
+          ?'Fichiers supprimés. SetupSurvie redémarre ses services (environ une minute) ; le résultat s’affichera ensuite.'
+          :'Le suivi est momentanément indisponible. Vérification du résultat…');
+        if(attempt<100){poll=setTimeout(()=>follow(attempt+1),2400);return;}
         deletionStatus('Le résultat de la suppression reste à vérifier. Consultez la file d’attente ou rouvrez cette page.');
       }
     }

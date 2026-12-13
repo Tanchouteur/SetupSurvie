@@ -46,8 +46,12 @@ par une confirmation qui nomme les collections, le volume libéré et les fichie
 concernés, y compris les fichiers partiels. Dès la confirmation, la page
 indique l’envoi de la demande, puis affiche son acceptation ou son refus.
 Pendant l’opération, elle distingue l’effacement des fichiers et
-l’actualisation du catalogue. Le redémarrage du portail peut interrompre
-brièvement le suivi, qui se reconnecte automatiquement. La page affiche
+l’actualisation du catalogue. À la fin, SetupSurvie redémarre le service du
+site (environ une minute) : la confirmation le signale à l’avance et, depuis
+0.117.2, toutes les pages ouvertes, y compris sur les autres appareils,
+affichent **Redémarrage des services en cours** au lieu de « Connexion à
+l’appareil perdue ». Le suivi se reconnecte automatiquement (il patiente
+jusqu’à quatre minutes). La page affiche
 ensuite le résultat et actualise la liste. Vous pouvez aussi suivre
 **Suppression de collections** dans la **File d’attente** ou rouvrir la
 page d’organisation pour consulter l’état de la dernière préparation

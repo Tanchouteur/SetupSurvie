@@ -5,7 +5,7 @@
   const link = document.querySelector("#view-home .home-device");
   const text = link?.querySelector("[data-home-device]");
   if (!link || !text) return;
-  const facts = { inventory: null, inference: null, online: true };
+  const facts = { inventory: null, inference: null, online: true, planned: false };
   const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
 
   function render() {
@@ -20,7 +20,7 @@
     }
     const inf = facts.inference;
     let state = "ok";
-    if (!facts.online) { parts.length = 0; parts.push("appareil injoignable"); state = "danger"; }
+    if (!facts.online) { parts.length = 0; parts.push(facts.planned ? "redémarrage des services en cours" : "appareil injoignable"); state = facts.planned ? "warn" : "danger"; }
     else if (inf && !inf.observation_error) {
       if (inf.operation === "start") { parts.push("assistant en démarrage"); state = "busy"; }
       else if (inf.paused) { parts.push("assistant en pause"); state = "warn"; }
@@ -39,7 +39,7 @@
 
   document.addEventListener("survie:inventory", (event) => { facts.inventory = event.detail; render(); });
   document.addEventListener("survie:inference", (event) => { facts.inference = event.detail; render(); });
-  document.addEventListener("survie:connection", (event) => { facts.online = event.detail.online; render(); });
+  document.addEventListener("survie:connection", (event) => { facts.online = event.detail.online; facts.planned = !!event.detail.planned; render(); });
   document.addEventListener("survie:auth", () => setTimeout(loadInventory, 400));
   if (typeof S !== "undefined" && S.inference) facts.inference = S.inference;
   render();

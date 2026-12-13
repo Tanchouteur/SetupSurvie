@@ -29,12 +29,16 @@
   const sub = card.querySelector(".device-summary-sub");
   const list = card.querySelector(".device-summary-list");
 
-  const facts = { online: window.SurvieNet ? window.SurvieNet.state().online : true, inference: null, queue: undefined, degraded: [], disks: [] };
+  const facts = { online: window.SurvieNet ? window.SurvieNet.state().online : true, planned: null, inference: null, queue: undefined, degraded: [], disks: [] };
   const admin = () => typeof S !== "undefined" && S.user?.role === "admin";
   const ratio = (item) => item && Number.isFinite(item.used) && Number.isFinite(item.total) && item.total > 0 ? item.used / item.total : null;
 
   function points() {
     const out = [];
+    if (!facts.online && facts.planned) {
+      out.push({ tone: "warn", title: "Redémarrage des services en cours", text: (facts.planned.message ? facts.planned.message + " " : "") + "Rien à faire : la page se mettra à jour seule d’ici une minute environ." });
+      return out;
+    }
     if (!facts.online) {
       out.push({ tone: "danger", title: "L’appareil ne répond pas", text: "Vérifiez qu’il est allumé et que vous êtes sur le même réseau Wi-Fi. La page se mettra à jour seule dès son retour.", action: ["Documents de secours", "/secours.html"] });
       return out;
@@ -80,11 +84,12 @@
     place();
     const items = points();
     const serious = items.filter((item) => item.tone !== "info");
-    card.dataset.state = !facts.online ? "danger" : serious.some((i) => i.tone === "danger") ? "danger" : serious.length ? "warn" : "ok";
-    title.textContent = !facts.online ? "L’appareil ne répond pas"
+    card.dataset.state = !facts.online ? (facts.planned ? "warn" : "danger") : serious.some((i) => i.tone === "danger") ? "danger" : serious.length ? "warn" : "ok";
+    title.textContent = !facts.online ? (facts.planned ? "Redémarrage des services" : "L’appareil ne répond pas")
       : serious.length ? (serious.length === 1 ? "Un point à regarder" : `${serious.length} points à regarder`)
       : "Tout fonctionne";
-    sub.textContent = serious.length || !facts.online ? "Chaque point indique quoi faire."
+    sub.textContent = !facts.online && facts.planned ? "Prévu par SetupSurvie, sans panne."
+      : serious.length || !facts.online ? "Chaque point indique quoi faire."
       : "Bibliothèque, recherche et cartes sont disponibles." + (facts.inference?.online ? " L’assistant est prêt." : "");
     list.replaceChildren(...items.map((item) => {
       const li = document.createElement("li");
@@ -116,7 +121,7 @@
     render();
   }
 
-  document.addEventListener("survie:connection", (e) => { facts.online = e.detail.online; render(); if (facts.online) health(); });
+  document.addEventListener("survie:connection", (e) => { facts.online = e.detail.online; facts.planned = e.detail.planned || null; render(); if (facts.online) health(); });
   document.addEventListener("survie:inference", (e) => { facts.inference = e.detail; render(); });
   document.addEventListener("survie:work-queue", (e) => { facts.queue = e.detail; render(); });
   document.addEventListener("survie:storage", (e) => { facts.disks = Array.isArray(e.detail?.disks) ? e.detail.disks : []; render(); });
