@@ -32,12 +32,12 @@
   form.prepend(status);
 
   let inference = null;
-  let connected = window.SurvieNet ? window.SurvieNet.state().online : true;
+  let connected = window.SurvieNet ? window.SurvieNet.state().online : true, planned = false;
 
   function admin() { return typeof S !== "undefined" && S.user?.role === "admin"; }
 
   function describe() {
-    if (!connected) return ["offline", "L’appareil ne répond pas : l’assistant reviendra avec la connexion."];
+    if (!connected) return ["offline", planned ? "SetupSurvie redémarre ses services : l’assistant revient d’ici une minute environ." : "L’appareil ne répond pas : l’assistant reviendra avec la connexion."];
     if (!inference) return null;
     if (inference.observation_error) return ["unknown", "État de l’assistant en cours de vérification…"];
     if (inference.operation === "start") return ["busy", "L’assistant démarre. Comptez environ une minute ; la bibliothèque reste utilisable."];
@@ -72,7 +72,7 @@
   });
 
   document.addEventListener("survie:inference", (event) => { inference = event.detail; render(); });
-  document.addEventListener("survie:connection", (event) => { connected = event.detail.online; render(); });
+  document.addEventListener("survie:connection", (event) => { connected = event.detail.online; planned = !!event.detail.planned; render(); });
   if (typeof S !== "undefined" && S.inference) inference = S.inference;
   render();
 

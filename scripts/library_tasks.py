@@ -18,6 +18,7 @@ import discovery
 import kiwix_select
 import geography_data
 import routing_prepare
+import service_restart
 import setup
 import search_index_queue as index_queue
 from delivery_paths import destination, locked
@@ -597,6 +598,7 @@ class Manager:
                         lab.podman('restart',lab.PREFIX+'pilot',capture=True)
                     else:
                         self.app.compose(self.config,'start','kiwix')
+                        service_restart.announce(self.config['data_dir'],'collection-exclude')
                         self.app.compose(self.config,'restart','pilot')
                 update('completed',f'Collections supprimées et exclues. {recovered/1e9:.2f} Go de fichiers retirés.')
             elif state['action']=='youtube-download':
@@ -763,6 +765,8 @@ class Manager:
                     import linux_lab as lab
                     lab.podman('restart', lab.PREFIX + 'kiwix', *([lab.PREFIX+'pilot'] if any(i['path'].startswith('library/guides/') for i in items) else []), capture=True)
                 else:
+                    if any(i['path'].startswith('library/guides/') for i in items):
+                        service_restart.announce(self.config['data_dir'], 'library-refresh')
                     self.app.compose(self.config, 'restart', 'kiwix', *(['pilot'] if any(i['path'].startswith('library/guides/') for i in items) else []))
                 update('completed', 'Archives téléchargées et vérifiées. La bibliothèque est actualisée.')
         except (Paused, content.DownloadPaused):

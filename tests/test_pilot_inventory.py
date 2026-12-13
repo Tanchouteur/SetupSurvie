@@ -36,6 +36,19 @@ class InventoryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(french['bytes'],7)
         self.assertEqual(french['version'],'2026-05')
 
+    def test_organizer_rows_keep_the_archive_own_title(self):
+        stem='evageeks_en_all_maxi_2022-11'
+        (inventory.ZIMS/(stem+'.zim')).write_bytes(b'archive')
+        catalog={'items':[{'book':stem,'title':'EvaWiki','description':'An Encyclopedia of Evangelion'}]}
+        with patch.object(inventory.network,'CATALOG',self.root/'state'), \
+             patch.object(library.kiwix_catalog,'snapshot',return_value=(None,catalog)), \
+             patch('pilot.videos.database',return_value=None), \
+             patch.object(inventory.collection_sort,'video_files',return_value=[]):
+            rows=inventory.sortable_collections()
+        row=next(r for r in rows if r['key']=='zim:evageeks_en_all')
+        self.assertEqual(row['name'],'EvaWiki')
+        self.assertEqual(row['files'],[stem+'.zim'])
+
     async def test_models_check_blob_presence_and_length_without_running_ollama(self):
         manifest = inventory.MODELS/'manifests/registry.ollama.ai/library/test/small'
         manifest.parent.mkdir(parents=True)

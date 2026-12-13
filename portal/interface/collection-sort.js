@@ -87,6 +87,8 @@
       <p id="organizer-confirm-text"></p>
       <p class="organizer-warning">Les fichiers seront effacés définitivement et ces collections ne seront plus téléchargées.
         Pour les garder sans qu’elles encombrent la recherche, choisissez plutôt « Autre ».</p>
+      <p class="small muted" id="organizer-restart-note">À la fin, SetupSurvie redémarre ses services : le site
+        sera indisponible environ une minute, sur cet appareil comme sur les autres. Un bandeau l’indiquera ; rien à faire.</p>
       <details><summary id="organizer-confirm-files"></summary><ul id="organizer-file-list"></ul></details>
       <div class="organizer-actions">
         <button type="button" class="secondary" id="organizer-back">Annuler</button>
@@ -295,7 +297,7 @@
   function filtered(){
     const words=normalize($('organizer-filter').value).trim().split(/\s+/).filter(Boolean);
     return rows.filter(row=>row.state!=='excluded'&&(view==='all'||row.state===view)&&
-      words.every(word=>normalize([row.title,row.description,...row.files].join(' ')).includes(word)));
+      words.every(word=>normalize([row.title,row.name||'',row.description,...row.files].join(' ')).includes(word)));
   }
   function stateToggle(row,choose,waiting){
     const group=element('div',undefined,'organizer-toggle');
@@ -333,6 +335,10 @@
       body.append(element('strong',heading));
       if(normalize(name)!==normalize(heading))body.append(element('span',name,'organizer-variant'));
     }else body.append(element('strong',name));
+    // Nom propre de l'archive (« EvaWiki ») quand la famille vient du nom de fichier (« evageeks »).
+    const compact=value=>normalize(value).replace(/[^a-z0-9]/g,'');
+    if(row.name&&!duplicate&&![heading,name,row.family].some(value=>value&&compact(value).includes(compact(row.name))))
+      body.append(element('span','Titre de l’archive : '+row.name,'organizer-variant'));
     const meta=[row.kind==='video'?(row.count?plural(row.count,'vidéo','vidéos'):'Vidéos'):'Collection Kiwix',bytes(row.bytes)];
     const line=element('span',meta.join(' · '),'organizer-meta');
     if(row.url){
@@ -527,8 +533,12 @@
       }
     }catch(error){
       if(!checking){
-        deletionStatus('Le suivi est momentanément indisponible. Vérification du résultat…');
-        if(attempt<25){poll=setTimeout(()=>follow(attempt+1),2400);return;}
+        /* Le PC redémarre ses services à la fin d'une suppression (environ une
+         * minute) : on patiente jusqu'à quatre minutes avant de renoncer. */
+        deletionStatus(window.SurvieNet?.state().planned
+          ?'Fichiers supprimés. SetupSurvie redémarre ses services (environ une minute) ; le résultat s’affichera ensuite.'
+          :'Le suivi est momentanément indisponible. Vérification du résultat…');
+        if(attempt<100){poll=setTimeout(()=>follow(attempt+1),2400);return;}
         deletionStatus('Le résultat de la suppression reste à vérifier. Consultez la file d’attente ou rouvrez cette page.');
       }
     }

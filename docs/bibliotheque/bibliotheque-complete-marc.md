@@ -16,6 +16,16 @@ par leur nom exact). Pour que chaque installation reçoive le même fonds, le
 manifeste [`deploy/library-reference.json`](../../deploy/library-reference.json)
 fixe le nom exact, la taille et l’empreinte SHA-256 officielle de chaque archive.
 
+**Mise à jour du 13 décembre 2026 — décision de Marc** (« Oui, les 36 ») :
+les 36 collections qu’il a supprimées de son PC (23 Gutenberg anglais,
+Alexandria boardgames, 6 TED, iFixit, documentation Ubuntu en français,
+éditions Ganndal, Bicycles et Hinduism Stack Exchange, Cloudflare)
+sont retirées du manifeste (champ `removed`, daté) et ajoutées aux
+exclusions du [tri fourni](../../deploy/collection-sort-default.json). La
+référence compte désormais **167 archives, 672,5 Go**, ce qui correspond au
+fonds du PC de Marc ([relevé du 13 décembre](inventaires/README.md)). Le reste
+de ce paragraphe décrit la version du 21 novembre.
+
 Contenu de la **version de travail** du 21 novembre 2026 : **205 archives,
 1 046,6 Go**, guidée par la [liste de thèmes de Marc](savoirs-durables.md#liste-de-thèmes-de-marc--21-novembre-2026). Louis précise que l’inventaire de Marc était un premier essai
 large : la référence doit être ajustée aux besoins réels, sans retirer ce

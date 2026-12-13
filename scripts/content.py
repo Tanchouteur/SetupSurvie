@@ -359,6 +359,8 @@ def download_and_refresh(args,app,c,root,selected,budget,storage_root):
             return
         if app:
             app.catalog(c)
+            import service_restart
+            service_restart.announce(root,'library-refresh')
             app.compose(c,'restart','kiwix','pilot')
             print('Catalogue actualisé et recherche redémarrée, sans lancer de génération IA.')
         else:print('Téléchargement vérifié. Relancer le catalogue et la recherche avec le lanceur de cette installation.')

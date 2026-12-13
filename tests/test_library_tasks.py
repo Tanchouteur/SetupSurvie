@@ -300,6 +300,19 @@ class LibraryJobTests(unittest.TestCase):
         receipt=content.catalog(Path(self.config['data_dir'])/'catalog/downloaded-content.json')
         self.assertEqual(receipt,[pdf])
         compose.assert_called_once_with(self.config,'restart','kiwix','pilot')
+        notice=json.loads((Path(self.config['data_dir'])/'catalog/service-restart.json').read_text(encoding='utf-8'))
+        self.assertEqual((notice['reason'],notice['seconds']),('library-refresh',240))
+
+    def test_restart_notice_is_public_small_and_never_blocks(self):
+        import service_restart
+        root=Path(self.config['data_dir'])
+        self.assertTrue(service_restart.announce(root,'collection-exclude'))
+        notice=json.loads((root/'catalog/service-restart.json').read_text(encoding='utf-8'))
+        self.assertEqual(set(notice),{'reason','message','written','seconds'})
+        self.assertIn('supprimées',notice['message'])
+        self.assertEqual(list((root/'catalog').glob('.service-restart*')),[])
+        blocked=root/'blocked';blocked.write_text('x')
+        self.assertFalse(service_restart.announce(blocked,'collection-exclude'))
 
     def test_selection_is_validated_before_spawning_any_command(self):
         for body in [{'themes':['unknown']}, {'themes':['agriculture'],'max_add_gb':True},

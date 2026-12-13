@@ -99,6 +99,12 @@ le modèle chargé, la RAM et la VRAM**, utiles pour surveiller l’appareil.
   par le seul bandeau `#connection-banner` (rouge, compte à rebours, nouvel
   essai, lien vers les documents de secours), qui se masque pendant une
   maintenance. Ne pas créer de second bandeau de connexion dans un module.
+  Depuis 0.117.2, un redémarrage **prévu** du pilote est annoncé par l’hôte
+  dans `catalog/service-restart.json` (`scripts/service_restart.py`, valable
+  4 minutes, servi par Caddy même pilote arrêté) : `SurvieNet.state().planned`
+  passe le bandeau en état `restarting` (orange, « Redémarrage des services
+  en cours », sans lien de secours). Tout nouveau redémarrage du pilote lancé
+  par l’hôte doit d’abord appeler `service_restart.announce()`.
 - **Messages éphémères** en haut à droite (sous l’en-tête sur téléphone),
   jamais sur la zone de saisie. Ton déduit du texte (`data-tone` : info,
   succès, erreur) ou passé en second argument de `toast()`.

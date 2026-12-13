@@ -48,6 +48,18 @@
 .connection-banner[data-state="offline"] .connection-banner-icon {
   animation: ds-soft-pulse 2.4s var(--ds-ease) infinite;
 }
+/* Redémarrage annoncé par le PC (après une suppression de collections,
+ * par exemple) : ton d'attente, pas d'alerte. */
+.connection-banner[data-state="restarting"] {
+  background: var(--ds-warn-soft);
+  border-color: var(--ds-warn-line);
+}
+.connection-banner[data-state="restarting"] .connection-banner-icon { background: var(--ds-warn); }
+.connection-banner[data-state="restarting"] .connection-banner-icon::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5'/%3E%3C/svg%3E");
+  animation: ds-spin 1.6s linear infinite;
+}
 .connection-banner[data-state="restored"] .connection-banner-icon { background: var(--ds-ok); }
 .connection-banner[data-state="restored"] .connection-banner-icon::before {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
@@ -185,8 +197,9 @@ body.next-interface .toast[data-tone="error"]::before { background: var(--ds-dan
   .connection-banner,
   .connection-banner-icon,
   body.next-interface .toast:not([hidden]),
-  .is-done,
+  .is-done { animation: none !important; }
   #search-results[aria-busy="true"]:empty::after,
   .ds-skeleton::after { animation: none !important; display: none; }
   .is-busy::after { animation-duration: 2.4s; }
+  .connection-banner[data-state="restarting"] .connection-banner-icon::before { animation: none; }
 }
