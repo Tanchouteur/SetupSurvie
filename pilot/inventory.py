@@ -108,6 +108,9 @@ def sortable_collections():
                                    'family':labels['family'],'variant':labels['variant'],
                                    'description':description[:300] if isinstance(description,str) else '',
                                    'files':[],'bytes':0,'state':sorting.state(key),'kind':'archive'})
+        # The archive's own title (« EvaWiki ») often differs from the family read in its
+        # file name (« evageeks ») : keep it so the organizer shows and finds it.
+        if isinstance(titles.get(stem),str) and titles[stem].strip():item.setdefault('name',titles[stem].strip()[:200])
         if path.name.endswith('.zim'):item.setdefault('url','/content/'+stem+'/')
         item['files'].append(path.name);item['bytes']+=info.st_size
     seen=set()

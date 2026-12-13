@@ -297,7 +297,7 @@
   function filtered(){
     const words=normalize($('organizer-filter').value).trim().split(/\s+/).filter(Boolean);
     return rows.filter(row=>row.state!=='excluded'&&(view==='all'||row.state===view)&&
-      words.every(word=>normalize([row.title,row.description,...row.files].join(' ')).includes(word)));
+      words.every(word=>normalize([row.title,row.name||'',row.description,...row.files].join(' ')).includes(word)));
   }
   function stateToggle(row,choose,waiting){
     const group=element('div',undefined,'organizer-toggle');
@@ -335,6 +335,10 @@
       body.append(element('strong',heading));
       if(normalize(name)!==normalize(heading))body.append(element('span',name,'organizer-variant'));
     }else body.append(element('strong',name));
+    // Nom propre de l'archive (« EvaWiki ») quand la famille vient du nom de fichier (« evageeks »).
+    const compact=value=>normalize(value).replace(/[^a-z0-9]/g,'');
+    if(row.name&&!duplicate&&![heading,name,row.family].some(value=>value&&compact(value).includes(compact(row.name))))
+      body.append(element('span','Titre de l’archive : '+row.name,'organizer-variant'));
     const meta=[row.kind==='video'?(row.count?plural(row.count,'vidéo','vidéos'):'Vidéos'):'Collection Kiwix',bytes(row.bytes)];
     const line=element('span',meta.join(' · '),'organizer-meta');
     if(row.url){

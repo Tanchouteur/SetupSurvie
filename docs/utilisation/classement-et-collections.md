@@ -51,7 +51,12 @@ site (environ une minute) : la confirmation le signale à l’avance et, depuis
 0.117.2, toutes les pages ouvertes, y compris sur les autres appareils,
 affichent **Redémarrage des services en cours** au lieu de « Connexion à
 l’appareil perdue ». Le suivi se reconnecte automatiquement (il patiente
-jusqu’à quatre minutes). La page affiche
+jusqu’à quatre minutes).
+
+Une collection peut s’afficher sous le nom de famille lu dans son fichier
+(« evageeks ») plutôt que sous son titre (« EvaWiki »). Depuis 0.117.2, le
+titre propre de l’archive est affiché sous la ligne quand il diffère, et la
+zone de filtre le trouve aussi. La page affiche
 ensuite le résultat et actualise la liste. Vous pouvez aussi suivre
 **Suppression de collections** dans la **File d’attente** ou rouvrir la
 page d’organisation pour consulter l’état de la dernière préparation

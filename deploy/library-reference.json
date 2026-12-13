@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "SetupSurvie library reference",
-  "reference": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster ; Wikipédia anglais retiré le 2026-11-24",
+  "reference": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster ; Wikipédia anglais retiré le 2026-11-24 ; 36 collections supprimées chez Marc retirées le 2026-12-13",
   "items": [
     {
       "id": "kiwix-63e9868b6346267a",
@@ -31,33 +31,6 @@
       "classification": "main"
     },
     {
-      "id": "kiwix-46bd914246154c9b",
-      "title": "Alexandria boardgames",
-      "language": "eng",
-      "edition": "2026-09-14",
-      "url": "https://lb.download.kiwix.org/zim/zimit/alexandria.dk_en_all_2026-09a.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/alexandria.dk_en_all_2026-09a.zim",
-      "bytes": 43048122523,
-      "sha256": "16e3b0f967a06741a58cb6ea7ef6cb269bd9b370addcfd2cf491542ae6b72181",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "A library for role-playing games, board games, and the likes",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/zimit/alexandria.dk_en_all_2026-09a.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
       "id": "kiwix-9045fc02eb05c2e3",
       "title": "Appropedia",
       "language": "eng",
@@ -78,33 +51,6 @@
         "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
       ],
       "source_meta4": "https://lb.download.kiwix.org/zim/other/appropedia_en_all_maxi_2026-02.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": false,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "main"
-    },
-    {
-      "id": "kiwix-89aaa9d6a9c7a660",
-      "title": "Bicycles Q&A",
-      "language": "eng",
-      "edition": "2026-10-19",
-      "url": "https://lb.download.kiwix.org/zim/stack_exchange/bicycles.stackexchange.com_en_all_2026-10.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/bicycles.stackexchange.com_en_all_2026-10.zim",
-      "bytes": 499254876,
-      "sha256": "151c3966c4db62245e6b070d1e61a68501d205655bc3f9a56fe74ab59f0bd1d8",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Stack Exchange Q&A for people involved with bicycles",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/stack_exchange/bicycles.stackexchange.com_en_all_2026-10.zim.meta4",
       "fulltext_index": true,
       "pictures": true,
       "videos": false,
@@ -787,33 +733,6 @@
       "classification": "other"
     },
     {
-      "id": "kiwix-67bdf56d2aecea57",
-      "title": "CloudFlare Learning Center",
-      "language": "eng",
-      "edition": "2025-12-04",
-      "url": "https://lb.download.kiwix.org/zim/zimit/cloudflare.com_en_learning-center_2025-12.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/cloudflare.com_en_learning-center_2025-12.zim",
-      "bytes": 190722667,
-      "sha256": "2e6e65c4f314e14cadeec808cad90bf6f22c3806b6eccf3bea294553e114ebf1",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Resources on cyber security and how the Internet works from Cloudflare.",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/zimit/cloudflare.com_en_learning-center_2025-12.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
       "id": "kiwix-d3aeb15e55afff15",
       "title": "Cooking Q&A (Seasoned Advice)",
       "language": "eng",
@@ -949,33 +868,6 @@
       "classification": "main"
     },
     {
-      "id": "kiwix-e318d1cacf5ffc45",
-      "title": "Documentation ubuntu-fr",
-      "language": "fra",
-      "edition": "2026-05-08",
-      "url": "https://lb.download.kiwix.org/zim/other/doc.ubuntu-fr.org_fr_all_2026-05.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Ajout 2026-11-21 : demande de Louis et thèmes de Marc"
-      ],
-      "path": "library/zim/doc.ubuntu-fr.org_fr_all_2026-05.zim",
-      "bytes": 1343203060,
-      "sha256": "52cae45e1ac5b0cd08b6e7384f81ffb5d2e51dec0c6eae9d6d6de65a913d959f",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Documentation à-propos d'Ubuntu par les utilisateurs et pour les utilisateurs",
-      "selection_reasons": [
-        "Ajout 2026-11-21 : demande de Louis et thèmes de Marc"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/other/doc.ubuntu-fr.org_fr_all_2026-05.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Ajout 2026-11-21 : demande de Louis et thèmes de Marc",
-      "classification": "main"
-    },
-    {
       "id": "kiwix-695778b7fade0386",
       "title": "Earth Science Q&A",
       "language": "eng",
@@ -1001,33 +893,6 @@
       "videos": false,
       "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
       "classification": "other"
-    },
-    {
-      "id": "kiwix-d9624d4d24c5bba8",
-      "title": "Éditions Ganndal",
-      "language": "fra",
-      "edition": "2024-05-25",
-      "url": "https://lb.download.kiwix.org/zim/other/editions-ganndal_fr_fo-livres_2024-05.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Ajout 2026-11-21 : demande de Louis et thèmes de Marc"
-      ],
-      "path": "library/zim/editions-ganndal_fr_fo-livres_2024-05.zim",
-      "bytes": 565632659,
-      "sha256": "b0a35f763705bfd39bed785aee697bf9d471f87645e529c12f15a002d8080156",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "37 livres jeunesse pour les 6 à 13 ans",
-      "selection_reasons": [
-        "Ajout 2026-11-21 : demande de Louis et thèmes de Marc"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/other/editions-ganndal_fr_fo-livres_2024-05.zim.meta4",
-      "fulltext_index": false,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Ajout 2026-11-21 : demande de Louis et thèmes de Marc",
-      "classification": "main"
     },
     {
       "id": "kiwix-c6ee6b0bf670f9da",
@@ -1381,627 +1246,6 @@
       "classification": "other"
     },
     {
-      "id": "kiwix-47730fd16f3d7097",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-b_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-b_2026-03.zim",
-      "bytes": 6365165314,
-      "sha256": "62ae584ad7f178e313bc045c22aae58a7149515644eb7e8e70853a3ad6eb4a28",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Philosophy, psychology, religion",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-b_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-6dff85ad65263ca1",
-      "title": "Projek Gutenberg-biblioteek",
-      "language": "afr",
-      "edition": "2025-12",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-c_2025-12.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-c_2025-12.zim",
-      "bytes": 1322987881,
-      "sha256": "ff01bc12a76c5b98733802f1f0bf17abae0694de0297cde36797846ae10483bd",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-c_2025-12.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-53e0c474b6105602",
-      "title": "Projek Gutenberg-biblioteek",
-      "language": "afr",
-      "edition": "2025-12",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-d_2025-12.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-d_2025-12.zim",
-      "bytes": 40254449517,
-      "sha256": "d927fc8e711ce139b82dcf4b67887edf7a6db38cad4fbf890bcf7b1d9638d270",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-d_2025-12.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-a12664a5e64a4a3c",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-g_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-g_2026-03.zim",
-      "bytes": 8095142801,
-      "sha256": "ea42bd5625b6acab5a24ba1b835212e1eb820b7a3fef7339cea556a000f07a0b",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Geography, anthropology, recreation",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-g_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-a3d98eb94635d6b0",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-h_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-h_2026-03.zim",
-      "bytes": 4543003389,
-      "sha256": "ba6ea08ffc0e8e59cdfebbaa361e01ca3b548320440fe0fcdb49303db87bad1d",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Social sciences",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-h_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-31bd882f00cfcf73",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-j_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-j_2026-03.zim",
-      "bytes": 456641074,
-      "sha256": "e06cec39d7979b36e9fd5e555d17c400dce0657d102b54d00427852a5d81f97f",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Political science",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-j_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-82247db206854862",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-k_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-k_2026-03.zim",
-      "bytes": 246517263,
-      "sha256": "248aa48bb7552ab7bbd098aceaa01f93443e354a8e1f27fdfac01a758a8ff8cf",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Law",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-k_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-0e045ffcadf08b65",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-l_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-l_2026-03.zim",
-      "bytes": 628986048,
-      "sha256": "689bbb2afc1977e855f48bf0557548f7aba46d6526ff596aba9571aaeeb40638",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Education",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-l_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-288978fdd8f57120",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-n_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-n_2026-03.zim",
-      "bytes": 22752881356,
-      "sha256": "80a50251844b8a5d39f6aba13c7a43bc2fa6a69f97ec0a057e4687c6dc4e0986",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Fine arts",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-n_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-82ab49127a3a30ee",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pa_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-pa_2026-03.zim",
-      "bytes": 521989077,
-      "sha256": "8854203d1bcebebc41ed5f0c3b06a88f97de96e1775c617b6dcbe6ef19c338ef",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Greek and Latin language and literature",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pa_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-92b1c8d722f7e336",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pc_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-pc_2026-03.zim",
-      "bytes": 180376252,
-      "sha256": "b38e21cd190d14cdc60c00f23d91c5eeb8af3e17bcf825c94f774642e485b4e4",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Romance languages",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pc_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-e01f4c0d05609296",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pe_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-pe_2026-03.zim",
-      "bytes": 794871833,
-      "sha256": "8aeb9ea369a80a4d333f2d14ee46d8cb94de8a62efba08deb3008c6c3a9e8f4f",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: English language",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pe_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-debd4294b62d52e8",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pq_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-pq_2026-03.zim",
-      "bytes": 4032702128,
-      "sha256": "1c7431f0e345d0fae7fa611b675edd7795360cb6d4af35a20dbea6f1aec9bbf9",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: French, Italian, Spanish, Portuguese literature",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pq_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-789f00f2bc37f536",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pr_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-pr_2026-03.zim",
-      "bytes": 16152121320,
-      "sha256": "439daa227e59e52c9f3b9b3d81a49c518583c799bd0bf15780e93e101a0a429d",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: English literature",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pr_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-1240f5be990323a4",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-ps_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-ps_2026-03.zim",
-      "bytes": 16022294302,
-      "sha256": "a82d1fa3add5a126645cada4da34e4321c22284fd0fd61707841bcf2eec90124",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: American literature",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-ps_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-c9cd551fbecd73b9",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pz_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-pz_2026-03.zim",
-      "bytes": 19770263119,
-      "sha256": "0b3a0c46e80bf56064f85a7db993f183fa481b98686342890c6d4b2e8c071775",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Fiction and juvenile belles lettres",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-pz_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-dbf9fb03a482d810",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-q_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-q_2026-03.zim",
-      "bytes": 17724714270,
-      "sha256": "bf3ffab926136be517d3253addfbe20e0c90a840aefb8d1c5fbf76c58d85a9bf",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Science",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-q_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "main"
-    },
-    {
-      "id": "kiwix-6550d44d0020952c",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-r_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-r_2026-03.zim",
-      "bytes": 2019297662,
-      "sha256": "10c4d100157628b15613cc2db47b42ca6bc16c316da97ec1280ac98c8410a400",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Medicine",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-r_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "main"
-    },
-    {
-      "id": "kiwix-9dda4778aba2da45",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-s_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-s_2026-03.zim",
-      "bytes": 4532683039,
-      "sha256": "3012dfb7936d5bc8a5c3bdd0c9f864cd81e9514c28c40afc548415fd95272fcc",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Agriculture",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-s_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "main"
-    },
-    {
-      "id": "kiwix-92b9979b955e90da",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-t_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-t_2026-03.zim",
-      "bytes": 13154803470,
-      "sha256": "362c9f07d79363802fe2b2e5e97c1b8e717d730bbcfaff478938652dbf12a2fd",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Technology",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-t_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "main"
-    },
-    {
-      "id": "kiwix-1bf6c5ad04af540b",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-u_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-u_2026-03.zim",
-      "bytes": 1288016430,
-      "sha256": "c3ce508358e9465b5864f8dc986de987c40801b4f4369014702b4424bdc865d2",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Military science",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-u_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-5b04728c18b1747f",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-v_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-v_2026-03.zim",
-      "bytes": 1368904062,
-      "sha256": "f7a2f24afd64d2db6d04c788b0e237433b69514d23e81640cfc2d2c77e5802fd",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Naval science",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-v_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-a63a2ab36302cf6b",
-      "title": "Project Gutenberg Library",
-      "language": "eng",
-      "edition": "2026-03",
-      "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-z_2026-03.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/gutenberg_en_lcc-z_2026-03.zim",
-      "bytes": 2690468744,
-      "sha256": "e357235ef193e2284e5fb4dbfc22dad17118c84dcb3bea41121b6a3d05913a16",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Project Gutenberg books: Bibliography, library science, info resources",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-z_2026-03.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
-    },
-    {
       "id": "kiwix-1e008deb2a06013b",
       "title": "Projet Bibliothèque Gutenberg",
       "language": "fra",
@@ -2054,33 +1298,6 @@
       "videos": false,
       "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
       "classification": "main"
-    },
-    {
-      "id": "kiwix-69a6f7b5af6b84ca",
-      "title": "Hinduism Q&A",
-      "language": "eng",
-      "edition": "2026-10-20",
-      "url": "https://lb.download.kiwix.org/zim/stack_exchange/hinduism.stackexchange.com_en_all_2026-10.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/hinduism.stackexchange.com_en_all_2026-10.zim",
-      "bytes": 207718464,
-      "sha256": "c47fddabe15b6e1e4d5d0a0fbce27f06f12dc3319e6f00a0ea4c2565cbee55c4",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "Stack Exchange Q&A for everything related to the Hindu religion and Hinduism",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/stack_exchange/hinduism.stackexchange.com_en_all_2026-10.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": false,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "other"
     },
     {
       "id": "kiwix-c7a2401fef37cd0b",
@@ -2189,33 +1406,6 @@
       "videos": true,
       "reference_source": "Ajout 2026-11-21 : demande de Louis et thèmes de Marc",
       "classification": "other"
-    },
-    {
-      "id": "kiwix-267e5ece71ea1886",
-      "title": "iFixit in English",
-      "language": "eng",
-      "edition": "2025-12-21",
-      "url": "https://lb.download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/ifixit_en_all_2025-12.zim",
-      "bytes": 3570695757,
-      "sha256": "9bb5f3408707fd0300c6ef47a425c3217187f144cd9154a928183816aa72eead",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "iFixit is a global community of people helping each other repair things. Let's …",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/ifixit/ifixit_en_all_2025-12.zim.meta4",
-      "fulltext_index": false,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "main"
     },
     {
       "id": "kiwix-0e93ee5ca7f34a36",
@@ -4297,33 +3487,6 @@
       "classification": "main"
     },
     {
-      "id": "kiwix-c4e471c25fdea3fb",
-      "title": "TED bees",
-      "language": "eng,ara,spa,fra,kor,por,rus,tur,vie,zho,heb,ita,jpn,deu,pol,nld,ron,hun,ell,ind,srp,bul,ces,fas,slk,ukr",
-      "edition": "2026-09-16",
-      "url": "https://lb.download.kiwix.org/zim/ted/ted_mul_bees_2026-09.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Ajout 2026-11-21 : demande de Louis et thèmes de Marc"
-      ],
-      "path": "library/zim/ted_mul_bees_2026-09.zim",
-      "bytes": 200527470,
-      "sha256": "383d273a979c904bbe5a9a4ae1e4f62f950239010533832302266defd05b119b",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "A collection of TED videos about bees",
-      "selection_reasons": [
-        "Ajout 2026-11-21 : demande de Louis et thèmes de Marc"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/ted/ted_mul_bees_2026-09.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Ajout 2026-11-21 : demande de Louis et thèmes de Marc",
-      "classification": "other"
-    },
-    {
       "id": "kiwix-98cd08a878f8757e",
       "title": "TED biodiversity",
       "language": "eng,ara,spa,zho,fra,vie,kor,ita,por,rus,tur,heb,jpn,hun,deu,pol,ron,nld,fas,ind,ell",
@@ -4349,33 +3512,6 @@
       "videos": true,
       "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
       "classification": "other"
-    },
-    {
-      "id": "kiwix-774de6d8c99a13ed",
-      "title": "TED botany",
-      "language": "eng,fra,ara,spa,ita,kor,por,rus,zho,fas,nld,tur,vie,heb,hun,jpn,ron,deu,ell,pol,srp,ces,ind,tha,slk",
-      "edition": "2026-09-16",
-      "url": "https://lb.download.kiwix.org/zim/ted/ted_mul_botany_2026-09.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/ted_mul_botany_2026-09.zim",
-      "bytes": 245766177,
-      "sha256": "aac692bf2d9ec2dbeff9b306a7447e3a60b19995ba67a7254ce16b4545a59e03",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "A collection of TED videos about botany",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/ted/ted_mul_botany_2026-09.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "main"
     },
     {
       "id": "kiwix-5a464ba0d8fcd86b",
@@ -4459,33 +3595,6 @@
       "classification": "other"
     },
     {
-      "id": "kiwix-1dfd519b32f4e1ce",
-      "title": "TED gardening",
-      "language": "eng,ara,spa,fra,por,vie,zho,ita,kor,jpn,tur,rus,heb,fas,pol,ron,hun,nld,ces,deu,ell,ind,srp,tha,bul,swe,ukr",
-      "edition": "2026-09-16",
-      "url": "https://lb.download.kiwix.org/zim/ted/ted_mul_gardening_2026-09.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/ted_mul_gardening_2026-09.zim",
-      "bytes": 325801511,
-      "sha256": "cf482bf96a4dee55f257a56edec2a590cfb2b4cd162669eddc59e28078995782",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "A collection of TED videos about gardening",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/ted/ted_mul_gardening_2026-09.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
-      "classification": "main"
-    },
-    {
       "id": "kiwix-006e816c6dd7cdce",
       "title": "TED health",
       "language": "eng,spa,ara,zho,fra,vie,ita,kor,tur,por,rus,heb,jpn,fas,ron,hun,pol,ind,deu,ell",
@@ -4510,33 +3619,6 @@
       "pictures": true,
       "videos": true,
       "reference_source": "Ajout 2026-11-21 : demande de Louis et thèmes de Marc",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-1dbdf07d6cfd03c2",
-      "title": "TED history",
-      "language": "eng,spa,ara,fra,zho,ita,vie,kor,tur,por,rus,heb,jpn,ind,ron,pol,hun,deu,fas,ell,srp,mya",
-      "edition": "2026-09-13",
-      "url": "https://lb.download.kiwix.org/zim/ted/ted_mul_history_2026-09.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/ted_mul_history_2026-09.zim",
-      "bytes": 6620806492,
-      "sha256": "ffaa9ec16f1c424c121e1f5ae67d745cfaf707764f95dbc61191fb15dd54ee3a",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "A collection of TED videos about history",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/ted/ted_mul_history_2026-09.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
       "classification": "other"
     },
     {
@@ -4591,33 +3673,6 @@
       "pictures": true,
       "videos": true,
       "reference_source": "Ajout 2026-11-21 : demande de Louis et thèmes de Marc",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-43ea7369c57e6b3e",
-      "title": "TED religion",
-      "language": "eng,ita,spa,ara,fra,zho,tur,vie,kor,heb,rus,jpn,por,pol,ron,ell,hun,fas,ind,deu,srp,nld",
-      "edition": "2026-09-15",
-      "url": "https://lb.download.kiwix.org/zim/ted/ted_mul_religion_2026-09.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/ted_mul_religion_2026-09.zim",
-      "bytes": 1694330454,
-      "sha256": "9239cb37de027e4c9eeb27e8c5081e290ee6abb55224601ff8443b54d8032520",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "A collection of TED videos about religion",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/ted/ted_mul_religion_2026-09.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
       "classification": "other"
     },
     {
@@ -4699,33 +3754,6 @@
       "pictures": true,
       "videos": true,
       "reference_source": "Ajout 2026-11-21 : demande de Louis et thèmes de Marc",
-      "classification": "other"
-    },
-    {
-      "id": "kiwix-5fae57cdce104132",
-      "title": "TED wildlife",
-      "language": "eng,ara,spa,zho,fra,heb,vie",
-      "edition": "2026-09-13",
-      "url": "https://lb.download.kiwix.org/zim/ted/ted_mul_wildlife_2026-09.zim",
-      "publisher": "Kiwix / openZIM — voir les attributions dans l’archive",
-      "topics": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "path": "library/zim/ted_mul_wildlife_2026-09.zim",
-      "bytes": 105168382,
-      "sha256": "cc4154b4598570ce28e52a60d31de5c95566e4938a4afc5f8837a5d6c4534568",
-      "pack": "kiwix-themes",
-      "commercial_review": true,
-      "licence": "Droits et attributions de chaque contenu à examiner avant redistribution commerciale.",
-      "notes": "A collection of TED videos about wildlife",
-      "selection_reasons": [
-        "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster"
-      ],
-      "source_meta4": "https://lb.download.kiwix.org/zim/ted/ted_mul_wildlife_2026-09.zim.meta4",
-      "fulltext_index": true,
-      "pictures": true,
-      "videos": true,
-      "reference_source": "Version de travail du 2026-11-21 : fonds relevé chez Marc, thèmes de Marc, tri et ajouts à ajuster",
       "classification": "other"
     },
     {
@@ -5486,11 +4514,47 @@
     }
   ],
   "excluded_by_sort": [
+    "alexandria.dk_en_all_2026-09a.zim",
+    "bicycles.stackexchange.com_en_all_2026-10.zim",
+    "cloudflare.com_en_learning-center_2025-12.zim",
+    "doc.ubuntu-fr.org_fr_all_2026-05.zim",
+    "editions-ganndal_fr_fo-livres_2024-05.zim",
     "evageeks_en_all_maxi_2022-11.zim",
+    "gutenberg_en_lcc-b_2026-03.zim",
+    "gutenberg_en_lcc-c_2025-12.zim",
+    "gutenberg_en_lcc-d_2025-12.zim",
+    "gutenberg_en_lcc-g_2026-03.zim",
+    "gutenberg_en_lcc-h_2026-03.zim",
+    "gutenberg_en_lcc-j_2026-03.zim",
+    "gutenberg_en_lcc-k_2026-03.zim",
+    "gutenberg_en_lcc-l_2026-03.zim",
+    "gutenberg_en_lcc-n_2026-03.zim",
+    "gutenberg_en_lcc-pa_2026-03.zim",
+    "gutenberg_en_lcc-pc_2026-03.zim",
+    "gutenberg_en_lcc-pe_2026-03.zim",
+    "gutenberg_en_lcc-pq_2026-03.zim",
+    "gutenberg_en_lcc-pr_2026-03.zim",
+    "gutenberg_en_lcc-ps_2026-03.zim",
+    "gutenberg_en_lcc-pz_2026-03.zim",
+    "gutenberg_en_lcc-q_2026-03.zim",
+    "gutenberg_en_lcc-r_2026-03.zim",
+    "gutenberg_en_lcc-s_2026-03.zim",
+    "gutenberg_en_lcc-t_2026-03.zim",
+    "gutenberg_en_lcc-u_2026-03.zim",
+    "gutenberg_en_lcc-v_2026-03.zim",
+    "gutenberg_en_lcc-z_2026-03.zim",
+    "hinduism.stackexchange.com_en_all_2026-10.zim",
+    "ifixit_en_all_2025-12.zim",
+    "ted_mul_bees_2026-09.zim",
+    "ted_mul_botany_2026-09.zim",
+    "ted_mul_gardening_2026-09.zim",
+    "ted_mul_history_2026-09.zim",
+    "ted_mul_religion_2026-09.zim",
+    "ted_mul_wildlife_2026-09.zim",
     "wiki_en_all_maxi_2026-10.zim"
   ],
   "unavailable": [],
-  "total_bytes": 916075767982,
+  "total_bytes": 672538737139,
   "removed": [
     {
       "archives": [
@@ -5499,6 +4563,48 @@
       ],
       "date": "2026-11-24",
       "reason": "Demande de Louis : plus de Wikipédia anglais dans le fonds de référence."
+    },
+    {
+      "archives": [
+        "alexandria.dk_en_all_2026-09a.zim",
+        "bicycles.stackexchange.com_en_all_2026-10.zim",
+        "cloudflare.com_en_learning-center_2025-12.zim",
+        "doc.ubuntu-fr.org_fr_all_2026-05.zim",
+        "editions-ganndal_fr_fo-livres_2024-05.zim",
+        "gutenberg_en_lcc-b_2026-03.zim",
+        "gutenberg_en_lcc-c_2025-12.zim",
+        "gutenberg_en_lcc-d_2025-12.zim",
+        "gutenberg_en_lcc-g_2026-03.zim",
+        "gutenberg_en_lcc-h_2026-03.zim",
+        "gutenberg_en_lcc-j_2026-03.zim",
+        "gutenberg_en_lcc-k_2026-03.zim",
+        "gutenberg_en_lcc-l_2026-03.zim",
+        "gutenberg_en_lcc-n_2026-03.zim",
+        "gutenberg_en_lcc-pa_2026-03.zim",
+        "gutenberg_en_lcc-pc_2026-03.zim",
+        "gutenberg_en_lcc-pe_2026-03.zim",
+        "gutenberg_en_lcc-pq_2026-03.zim",
+        "gutenberg_en_lcc-pr_2026-03.zim",
+        "gutenberg_en_lcc-ps_2026-03.zim",
+        "gutenberg_en_lcc-pz_2026-03.zim",
+        "gutenberg_en_lcc-q_2026-03.zim",
+        "gutenberg_en_lcc-r_2026-03.zim",
+        "gutenberg_en_lcc-s_2026-03.zim",
+        "gutenberg_en_lcc-t_2026-03.zim",
+        "gutenberg_en_lcc-u_2026-03.zim",
+        "gutenberg_en_lcc-v_2026-03.zim",
+        "gutenberg_en_lcc-z_2026-03.zim",
+        "hinduism.stackexchange.com_en_all_2026-10.zim",
+        "ifixit_en_all_2025-12.zim",
+        "ted_mul_bees_2026-09.zim",
+        "ted_mul_botany_2026-09.zim",
+        "ted_mul_gardening_2026-09.zim",
+        "ted_mul_history_2026-09.zim",
+        "ted_mul_religion_2026-09.zim",
+        "ted_mul_wildlife_2026-09.zim"
+      ],
+      "date": "2026-12-13",
+      "reason": "Demande de Marc : collections supprimées sur son PC, retirées des futures installations et exclues par le tri fourni."
     }
   ]
 }
